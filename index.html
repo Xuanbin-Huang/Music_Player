@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;background:#111;color:#fff">
+
+<h2 id="title">加载中...</h2>
+
+<audio id="player" controls style="width:100%;max-width:400px"></audio>
+
+<button onclick="play()" style="margin-top:20px;padding:10px 20px;font-size:16px">
+点击播放
+</button>
+
+<script>
+const params = new URLSearchParams(location.search);
+const src = params.get("src");
+const title = params.get("title") || "我的歌曲";
+
+document.getElementById("title").innerText = title;
+
+if(src){
+  document.getElementById("player").src = src;
+}
+
+function play(){
+  document.getElementById("player").play();
+}
+</script>
+
+</body>
+</html>
